@@ -1,67 +1,44 @@
-# Project One Storyboard | Text-Based Adventure Game
+Puuuurfect Heist: The Case of the Biscuit Bandit
 
-> Complete the `TODO:` prompts using your own game idea. This file is a graded
-> Project One deliverable and later becomes a reference for Project Two.
+Theme:
+A funny mystery adventure set in the Hirshhorn Museum in Washington, D.C., inspired by famous artists Banksy and Jean-Michel Basquiat. A clever cat detective must solve an unusual art theft.
 
-## Theme and Storyline
+Storyline:
+Detective Crumbelina Pounceworth is called to investigate a mysterious art theft at the Hirshhorn Museum in Washington, D.C. The sneaky cat burglar Breadly Purrcival “Softpaws” has stolen valuable artwork and left a trail of biscuit crumbs throughout the museum. Crumbelina must explore the museum, collect six important artifacts: the Basquiat Sketchbook, Banksy Stencil, Golden Cat Sculpture, Whisker Brush, Golden Paw Key, and Purr-ivate Ledger. She must gather all six artifacts, uncover Softpaws' plan, and avoid the Catwalk Rooftop Gallery until she has collected everything. Once all the artifacts are collected, she can enter the Catwalk Rooftop Gallery (Villain Room) and confront the Biscuit Bandit.
 
-**Theme:**
+Rooms
+1.	Museum Lobby (Start Room)
+2.	Basquiat Gallery 
+3.	Banksy Gallery 
+4.	Sculpture Garden 
+5.	Art Restoration Room 
+6.	Museum Archives 
+7.	Secret Exhibition Room 
+8.	Catwalk Rooftop Gallery (Villain Room)
 
-TODO: Name and briefly describe your game's theme.
+Items
+1.	Basquiat blackbook
+2.	Banksy Stencil
+3.	Golden Cat Sculpture
+4.	Whisker Brush
+5.	Purr-ivate Ledger
+6.	Golden Paw Key 
 
-**Storyline:**
+Villain:
+Breadly Purrcival “Softpaws”
+A sneaky, mischievous cat burglar who steals valuable artwork and artifacts from museums. He leaves biscuit crumbs behind as his signature clue and hides in the Catwalk Rooftop Gallery.
+His rival is Detective Crumbelina Pounceworth, who must collect all six artifacts and solve the mystery before confronting him
 
-TODO: In one short paragraph, explain the setting, the player's goal, the items
-the player must gather, and the threat created by the villain.
+Storyboard and Map Check
+•	[x] I included eight (8) rooms.
+•	[x] I included six (6) collectable items.
+•	[x] The start room has no item.
+•	[x] The villain room has no item.
+•	[x] Every room except the start room and villain room contains one item.
+•	[ ] Room, item, and villain names match my map.
+•	[ ] The map allows the player to collect all required items before the
+villain is encountered.
 
-## Rooms
-
-Project One requires a minimum of eight rooms.
-
-1. TODO: Start room
-2. TODO: Room
-3. TODO: Room
-4. TODO: Room
-5. TODO: Room
-6. TODO: Room
-7. TODO: Room
-8. TODO: Villain room
-
-Add more rooms if your design needs them.
-
-## Items
-
-With the minimum eight-room design, Project One requires at least six items.
-Every room except the start room and villain room must contain one item.
-
-1. TODO: Item
-2. TODO: Item
-3. TODO: Item
-4. TODO: Item
-5. TODO: Item
-6. TODO: Item
-
-If you add rooms beyond the minimum, add an item for every additional room
-except the start room and villain room.
-
-## Villain
-
-TODO: Identify and briefly describe the villain.
-
-## Storyboard and Map Check
-
-Before submitting, compare this storyboard with `game_map.drawio`.
-
-* [ ] I included eight (8) rooms.
-* [ ] I included six (6) collectable items.
-* [ ] The start room has no item.
-* [ ] The villain room has no item.
-* [ ] Every room except the start room and villain room contains one item.
-* [ ] Room, item, and villain names match my map.
-* [ ] The map allows the player to collect all required items before the
-  villain is encountered.
-
-## Project Two Handoff
-
+Project Two Handoff
 Keep this file after Project One. In Module Seven, use these names and design
-choices when building the final room/item dictionary and player-facing output.
+choices when building the final room/item dictionary and player-facing output
