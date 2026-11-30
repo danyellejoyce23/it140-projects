@@ -1,25 +1,59 @@
-# Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+START MoveBetweenRooms
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+    # Identify the information needed.
+    SET currentRoom = player's current room
+    SET availableExits = exits connected to currentRoom
 
-# TODO 2: Prompt for and receive the player's movement command.
+    # Continue gameplay until the game ends
+    WHILE game is not over
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+        OUTPUT "Enter move to travel or get to collect an item."
+        INPUT playerCommand
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+        IF playerCommand == "move" THEN
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+            OUTPUT "Where would you like to go?"
+            OUTPUT "Enter north, south, east, or west."
+            INPUT movementCommand
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+            SET movementCommand = lowercase(movementCommand)
+
+            IF movementCommand == "north" OR
+               movementCommand == "south" OR
+               movementCommand == "east" OR
+               movementCommand == "west" THEN
+
+                IF movementCommand is in availableExits THEN
+
+                    SET currentRoom = connected room in that direction
+                    SET availableExits = exits connected to currentRoom
+
+                    OUTPUT "You have entered " + currentRoom
+
+                ELSE
+
+                    OUTPUT "You cannot go that way."
+                    OUTPUT "Please choose another direction."
+
+                END IF
+
+            ELSE
+
+                OUTPUT "That is not a valid direction."
+                OUTPUT "Please enter north, south, east, or west."
+
+            END IF
+
+        ELSE IF playerCommand == "get" THEN
+
+            CALL GetItem
+
+        ELSE
+
+            OUTPUT "Invalid command. Enter move or get."
+
+        END IF
+
+    END WHILE
+
+END MoveBetweenRooms
