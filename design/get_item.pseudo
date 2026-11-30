@@ -43,7 +43,6 @@ START get_item
     END IF
 
     # Ask the player which artifact they want to collect.
-
     OUTPUT "You found the " + roomItem + "!"
     OUTPUT "Would you like to collect it?"
     INPUT requestedItem
