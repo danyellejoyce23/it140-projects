@@ -1,25 +1,99 @@
-# Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+# Project One Move-Between-Rooms 
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+START MoveBetweenRooms
 
-# TODO 2: Prompt for and receive the player's movement command.
+    SET currentRoom = "Museum Lobby"
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+    WHILE currentRoom != "Catwalk Rooftop Gallery"
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+        OUTPUT "You are currently in the " + currentRoom
+        OUTPUT "Which direction would you like to move?"
+        INPUT movementCommand
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+        SET validMove = TRUE
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+        IF currentRoom == "Museum Lobby"
+            IF movementCommand == "East"
+                SET nextRoom = "Basquiat Gallery"
+            ELSE IF movementCommand == "North"
+                SET nextRoom = "Catwalk Rooftop Gallery"
+            ELSE
+                SET validMove = FALSE
+            END IF
+
+        ELSE IF currentRoom == "Basquiat Gallery"
+            IF movementCommand == "West"
+                SET nextRoom = "Museum Lobby"
+            ELSE IF movementCommand == "North"
+                SET nextRoom = "Banksy Gallery"
+            ELSE
+                SET validMove = FALSE
+            END IF
+
+        ELSE IF currentRoom == "Banksy Gallery"
+            IF movementCommand == "South"
+                SET nextRoom = "Basquiat Gallery"
+            ELSE IF movementCommand == "North"
+                SET nextRoom = "Sculpture Garden"
+            ELSE
+                SET validMove = FALSE
+            END IF
+
+        ELSE IF currentRoom == "Sculpture Garden"
+            IF movementCommand == "South"
+                SET nextRoom = "Banksy Gallery"
+            ELSE IF movementCommand == "East"
+                SET nextRoom = "Art Restoration Room"
+            ELSE
+                SET validMove = FALSE
+            END IF
+
+        ELSE IF currentRoom == "Art Restoration Room"
+            IF movementCommand == "West"
+                SET nextRoom = "Sculpture Garden"
+            ELSE IF movementCommand == "East"
+                SET nextRoom = "Museum Archives"
+            ELSE
+                SET validMove = FALSE
+            END IF
+
+        ELSE IF currentRoom == "Museum Archives"
+            IF movementCommand == "West"
+                SET nextRoom = "Art Restoration Room"
+            ELSE IF movementCommand == "South"
+                SET nextRoom = "Secret Exhibition Room"
+            ELSE
+                SET validMove = FALSE
+            END IF
+
+        ELSE IF currentRoom == "Secret Exhibition Room"
+            IF movementCommand == "North"
+                SET nextRoom = "Museum Archives"
+            ELSE IF movementCommand == "West"
+                SET nextRoom = "Catwalk Rooftop Gallery"
+            ELSE
+                SET validMove = FALSE
+            END IF
+
+        ELSE IF currentRoom == "Catwalk Rooftop Gallery"
+            IF movementCommand == "East"
+                SET nextRoom = "Secret Exhibition Room"
+            ELSE IF movementCommand == "South"
+                SET nextRoom = "Museum Lobby"
+            ELSE
+                SET validMove = FALSE
+            END IF
+        END IF
+
+        IF validMove == TRUE
+            SET currentRoom = nextRoom
+            OUTPUT "You moved to the " + currentRoom
+        ELSE
+            OUTPUT "You cannot move in that direction. Try another direction."
+        END IF
+
+    END WHILE
+
+    OUTPUT "You have reached the Catwalk Rooftop Gallery."
+
+END MoveBetweenRooms
