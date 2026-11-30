@@ -1,4 +1,4 @@
-# Project One Get-Item Pseudocode
+# Project One Get Item Pseudocode
 
 # Graded checkpoint: Module Five Project One
 # Game: Puuuurfect Heist: The Case of the Biscuit Bandit
@@ -68,4 +68,4 @@ START get_item
 END get_item
 
 # References:
-# Course-provided Project One get-item flowchart.
+# Project templates and flowchart
