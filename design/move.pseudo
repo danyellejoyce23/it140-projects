@@ -1,25 +1,75 @@
-# Project One Move-Between-Rooms Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: conceptual support for M6; movement design for M7
-#
-# Review the course-provided movement flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
+Project One Move-Between-Rooms Pseudocode
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
 
-# TODO 2: Prompt for and receive the player's movement command.
+Graded checkpoint: Module Five Project One
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+Later use: conceptual support for M6; movement design for M7
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+TODO 1: Identify the information the movement process needs.
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+SET currentRoom = "Museum Lobby"
+SET movementCommand = ""
+
+TODO 2: Prompt for and receive the player's movement command.
+
+WHILE currentRoom != "Catwalk Rooftop"
+
+OUTPUT "You are currently in " + currentRoom
+OUTPUT "Which direction would you like to move? (North, South, East, or West)"
+INPUT movementCommand
+
+# TODO 3: Validate whether the requested movement is possible.
+
+IF currentRoom == "Museum Lobby"
+    IF movementCommand == "East"
+        SET currentRoom = "Basquiat Gallery"
+    ELSE
+        OUTPUT "You cannot move in that direction. Try again."
+
+ELSE IF currentRoom == "Basquiat Gallery"
+    IF movementCommand == "West"
+        SET currentRoom = "Museum Lobby"
+    ELSE IF movementCommand == "East"
+        SET currentRoom = "Banksy Gallery"
+    ELSE IF movementCommand == "South"
+        SET currentRoom = "Sculpture Garden"
+    ELSE
+        OUTPUT "You cannot move in that direction. Try again."
+
+ELSE IF currentRoom == "Banksy Gallery"
+    IF movementCommand == "West"
+        SET currentRoom = "Basquiat Gallery"
+    ELSE IF movementCommand == "South"
+        SET currentRoom = "Art Restoration Room"
+    ELSE
+        OUTPUT "You cannot move in that direction. Try again."
+
+ELSE IF currentRoom == "Sculpture Garden"
+    IF movementCommand == "North"
+        SET currentRoom = "Basquiat Gallery"
+    ELSE
+        OUTPUT "You cannot move in that direction. Try again."
+
+ELSE IF currentRoom == "Art Restoration Room"
+    IF movementCommand == "North"
+        SET currentRoom = "Banksy Gallery"
+    ELSE
+        OUTPUT "You cannot move in that direction. Try again."
+
+ELSE
+    OUTPUT "You cannot move in that direction. Try again."
+
+# TODO 4: Describe what happens when movement is valid.
+
+OUTPUT "You moved to " + currentRoom
+
+# TODO 5: Describe what happens when movement is invalid.
+
+# The player remains in the current room after an invalid move.
+
+END WHILE
+
+TODO 6: Movement continues until the required ending occurs.
+ 
+OUTPUT "You have reached the Catwalk Rooftop!"
