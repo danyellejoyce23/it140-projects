@@ -1,33 +1,61 @@
-# Project One Get-Item Pseudocode
-#
-# Graded checkpoint: Module Five Project One
-# Later use: get-item and inventory design for M7 Project Two
-#
-# Review the course-provided get-item flowchart before completing this file.
-# Write pseudocode, not Python code. Use clear indentation and course-appropriate
-# keywords such as INPUT, OUTPUT, IF, ELSE, SET, ADD, or similar terms.
-
 START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    # TODO 1: Identify the information needed.
+    SET currentRoom = player's current room
+    SET inventory = player's collected items
+    SET currentRoomItem = NONE
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    # Identify the item located in the current room.
+    IF currentRoom == "Basquiat Gallery" THEN
+        SET currentRoomItem = "Basquiat Sketchbook"
 
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
+    ELSE IF currentRoom == "Banksy Gallery" THEN
+        SET currentRoomItem = "Banksy Stencil"
 
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
+    ELSE IF currentRoom == "Sculpture Garden" THEN
+        SET currentRoomItem = "Golden Cat Sculpture"
 
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
+    ELSE IF currentRoom == "Art Restoration Room" THEN
+        SET currentRoomItem = "Whisker Brush"
 
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
+    ELSE IF currentRoom == "Museum Archives" THEN
+        SET currentRoomItem = "Golden Paw Key"
 
-END get_item
+    ELSE IF currentRoom == "Secret Exhibition Room" THEN
+        SET currentRoomItem = "Purr-ivate Ledger"
 
+    END IF
 
-# References
+    # TODO 2: Ask the player which item to collect.
+    OUTPUT "What item would you like to collect?"
+    INPUT requestedItem
 
+    # TODO 3: Validate the requested item.
+    IF currentRoomItem != NONE THEN
+
+        IF requestedItem == currentRoomItem THEN
+
+            # TODO 4: Add the item to the inventory.
+            ADD currentRoomItem TO inventory
+            SET currentRoomItem = NONE
+
+            OUTPUT "You collected " + requestedItem + "!"
+            OUTPUT "The item has been added to your inventory."
+
+        ELSE
+
+            # TODO 5: Handle an invalid item request.
+            OUTPUT "That item is not in this room."
+            OUTPUT "Please enter the correct item name."
+
+        END IF
+
+    ELSE
+
+        OUTPUT "There are no items to collect in this room."
+
+    END IF
+
+    # TODO 6: Return to the main gameplay loop.
+    OUTPUT "Returning to the game."
+    RETURN control to the main
